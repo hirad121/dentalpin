@@ -1,0 +1,9 @@
+01-dashboard	/	dir=rtl	lang=fa	persianDigits=0	horizontalOverflow=false
+02-patients	/patients	dir=rtl	lang=fa	persianDigits=0	horizontalOverflow=false
+03-patient-record	/patients/d6eebc99-9c0b-4ef8-bb6d-6bb9bd380a46	dir=rtl	lang=fa	persianDigits=0	horizontalOverflow=false
+03b-teeth-chart	/patients/d6eebc99-9c0b-4ef8-bb6d-6bb9bd380a46	dir=rtl	lang=fa	persianDigits=0	horizontalOverflow=false
+04-appointments	/appointments	dir=rtl	lang=fa	persianDigits=0	horizontalOverflow=false
+05-budget	/budgets/aa00bc99-9c0b-4ef8-bb6d-6bb9bd380b08	dir=rtl	lang=fa	persianDigits=0	horizontalOverflow=false
+06-invoices	/invoices	dir=rtl	lang=fa	persianDigits=0	horizontalOverflow=false
+07-language	/settings/account/language	dir=rtl	lang=fa	persianDigits=0	horizontalOverflow=false
+08-login	/login	dir=rtl	lang=fa	persianDigits=0	horizontalOverflow=false
