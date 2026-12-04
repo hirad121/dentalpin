@@ -1,0 +1,116 @@
+name: fa screenshots (fork only)
+
+# Fork-only helper for DentalPin PR 1 (#1329): boots the stack the same way
+# as ci.yml's e2e job, signs in as the demo admin with the UI in Persian
+# (fa) and saves screenshots. Not part of the upstream PR.
+on:
+  push:
+    branches: [screenshots/fa-pr1]
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      POSTGRES_PASSWORD: testpass
+      SECRET_KEY: ci-secret-key-for-fa-screenshots
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Write .env
+        run: |
+          cat > .env <<ENV
+          POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+          SECRET_KEY=${SECRET_KEY}
+          ENVIRONMENT=development
+          TESTING=true
+          ENV
+
+      - name: Boot db + backend
+        run: docker compose up -d db backend
+
+      - name: Wait for backend health
+        run: |
+          for i in $(seq 1 60); do
+            if curl -sf http://localhost:8000/health > /dev/null; then echo "backend ready"; break; fi
+            sleep 2
+          done
+
+      - name: Run migrations
+        run: docker compose exec -T backend python -m app.cli db upgrade
+
+      - name: Seed demo data
+        run: ./scripts/seed-demo.sh
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Install frontend deps + Playwright browser
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Generate modules.json with host paths
+        working-directory: frontend
+        run: node scripts/modules-json.mjs "$GITHUB_WORKSPACE/backend/app/modules"
+
+      - name: Build frontend (production)
+        working-directory: frontend
+        env:
+          API_BASE_URL: http://localhost:8000
+          API_BASE_URL_SERVER: http://localhost:8000
+          NODE_OPTIONS: --max-old-space-size=7168
+        run: npm run build
+
+      - name: Start Nuxt
+        working-directory: frontend
+        env:
+          NUXT_PUBLIC_API_BASE_URL: http://localhost:8000
+          NUXT_API_BASE_URL_SERVER: http://localhost:8000
+          NITRO_HOST: 0.0.0.0
+          NITRO_PORT: "3000"
+        run: nohup node .output/server/index.mjs > /tmp/nuxt.log 2>&1 &
+
+      - name: Wait for frontend
+        run: |
+          for i in $(seq 1 120); do
+            if [ "$(curl -sf -o /dev/null -w "%{http_code}" http://localhost:3000/login)" = "200" ]; then echo "frontend ready"; break; fi
+            sleep 2
+          done
+
+      - name: Take Persian screenshots
+        working-directory: frontend
+        run: |
+          mkdir -p tests/fa-shots
+          cp ../.github/fa-screenshots/fa-shots.spec.ts tests/fa-shots/
+          cp ../.github/fa-screenshots/fa-shots.config.ts .
+          npx playwright test --config=fa-shots.config.ts
+          cat fa-shots/checks.tsv | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: fa-screenshots
+          path: |
+            frontend/fa-shots
+            /tmp/nuxt.log
+          retention-days: 14
+
+      - name: Copy screenshots to a fork-only branch
+        if: always()
+        run: |
+          [ -d frontend/fa-shots ] || exit 0
+          cp /tmp/nuxt.log frontend/fa-shots/ || true
+          cd frontend/fa-shots
+          git init -q -b out
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "fa screenshots for ${GITHUB_SHA::8}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:screenshots/fa-pr1-out
