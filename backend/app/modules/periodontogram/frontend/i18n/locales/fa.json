@@ -1,0 +1,85 @@
+{
+  "periodontogram": {
+    "tab": {
+      "label": "پریودنتوگرام"
+    },
+    "empty": {
+      "title": "هنوز معاینه پریودنتالی ثبت نشده است",
+      "description": "یک جلسه جدید باز کنید تا عمق پروب، خونریزی، پلاک و سایر شاخص‌های SEPA را ثبت کنید.",
+      "cta": "شروع معاینه"
+    },
+    "session": {
+      "draftBadge": "پیش‌نویس در حال انجام",
+      "closedBadge": "جلسه بسته‌شده",
+      "recordedAt": "ثبت‌شده در {date}",
+      "openDraft": "باز کردن جلسه جدید",
+      "continueDraft": "ادامه پیش‌نویس",
+      "closeTitle": "بستن جلسه پریودنتال",
+      "closeDescription": "پس از بسته شدن، جلسه تغییرناپذیر می‌شود و در تاریخچه نمایش داده می‌شود. برای اصلاح باید جلسه جدیدی باز کنید.",
+      "closeButton": "بستن جلسه",
+      "discardTitle": "دور انداختن پیش‌نویس",
+      "discardDescription": "همه داده‌های واردشده در این جلسه حذف می‌شود. این کار قابل بازگشت نیست.",
+      "discardButton": "دور انداختن",
+      "cancel": "انصراف",
+      "closeSession": "بستن جلسه",
+      "discardDraft": "دور انداختن پیش‌نویس"
+    },
+    "indices": {
+      "bop": "خونریزی",
+      "pi": "پلاک",
+      "calMean": "میانگین CAL",
+      "deepPockets": "پاکت‌های ≥5 میلی‌متر"
+    },
+    "saveState": {
+      "saving": "در حال ذخیره…",
+      "dirty": "تغییرات ذخیره‌نشده",
+      "saved": "تغییرات ذخیره شد"
+    },
+    "history": {
+      "viewingSession": "مشاهده جلسه {date} (فقط خواندنی).",
+      "returnToCurrent": "بازگشت به جلسه فعلی"
+    },
+    "arch": {
+      "upper": "فک بالا",
+      "lower": "فک پایین",
+      "palatal": "پالاتال",
+      "lingual": "لینگوال",
+      "vestibular": "باکال",
+      "probing": "پروبینگ",
+      "margin": "حاشیه",
+      "bleeding": "خونریزی",
+      "plaque": "پلاک",
+      "probingTitle": "پروبینگ {code} (0 تا 15 میلی‌متر)",
+      "marginTitle": "حاشیه لثه {code} (منفی 5 تا 10 میلی‌متر)",
+      "plaqueTitle": "پلاک {code} (برای تغییر کلیک کنید)",
+      "bleedingTitle": "خونریزی {code} (برای تغییر کلیک کنید)",
+      "implant": "ایمپلنت",
+      "implantToggleOn": "ایمپلنت (برای حذف کلیک کنید)",
+      "implantToggleOff": "برای علامت‌گذاری به‌عنوان ایمپلنت کلیک کنید",
+      "mobility": "تحرک",
+      "mobilityTitle": "برای تغییر تحرک کلیک کنید (0 تا 3)",
+      "prognosis": "پیش‌آگهی",
+      "prognosisTitle": "خوب / متوسط / مشکوک / ناامیدکننده",
+      "furcaV": "فورکا V",
+      "furcaVTitle": "درگیری فورکا باکال (0/I/II/III)",
+      "furcaLP": "فورکا L/P",
+      "furcaLPTitle": "درگیری فورکا لینگوال/پالاتال (0/I/II/III)",
+      "gingivalWidth": "عرض لثه",
+      "siteMarkerAria": "نقطه {code}، پروبینگ {depth}"
+    },
+    "chart": {
+      "ariaLabel": "پریودنتوگرام، قوس‌های بالا و پایین"
+    },
+    "indicesBanner": {
+      "observationsPlaceholder": "یادداشت‌های معاینه…",
+      "noteLabel": "یادداشت (اختیاری)"
+    },
+    "loading": "در حال بارگیری پریودنتوگرام…",
+    "errors": {
+      "loadFailed": "بارگیری پریودنتوگرام ممکن نشد.",
+      "saveFailed": "ذخیره تغییر ممکن نشد.",
+      "checkConnection": "اتصال خود را بررسی کنید و دوباره تلاش کنید.",
+      "closeAborted": "برخی اندازه‌گیری‌ها هنوز ذخیره نشده‌اند و معاینه بسته نشد. اتصال خود را بررسی کنید و دوباره تلاش کنید."
+    }
+  }
+}

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- feat(i18n): Persian (`fa`) locale for the module's frontend layer.
+
 - fix(#1428): the list page has a read-only **Details** view per order showing every stored field (tooth, impression, antagonist, shade, notes, received date), which were entered on the form and never shown again.
 - fix(#1398): moving an order out of `received` clears `received_date`; `expected_date` / `received_date` earlier than `sent_date` are a 422 on create and update.
 - fix(#976): `PATCH` with `null` for `lab_contact_id`, `work_type` or `status` is a 422 (was a 500 from the NOT NULL column).

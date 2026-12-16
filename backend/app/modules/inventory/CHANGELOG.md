@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- feat(i18n): Persian (`fa`) locale for the module's frontend layer.
+
 - fix(#1359): `reverse_consumption` books a `correction` movement for exactly what a treatment's auto-deduction applied (read from its ledger rows by reference). A consumption is now skipped only while the same reference's deduction is outstanding, so a reverted treatment deducts again when performed again; `inv_0003` replaces the partial unique index `uq_stock_movements_consumption_ref` with the plain `ix_stock_movements_reference`.
 - fix(#1375): `GET /` takes `search` (name substring, case-insensitive) so the procurement pickers can reach every item instead of the first 100.
 
