@@ -4,6 +4,7 @@
 
 ## Unreleased
 
+- feat(i18n): Persian (`fa`) locale for the module's frontend layer.
 - fix(#1448): the patient mapper checks the patient and client-fallback emails with the validator `PatientCreate` uses. A malformed address (`juan@hotmail`, `no tiene`, two addresses in one field) is no longer stored; a `patient.invalid_email` warning keeps the original text. Such a stored address made every later edit of the patient answer 422.
 - fix(#1450): a refund of a payment split across family members is split across the same shares in the same ratios (cents sum exactly, remainder on the last share), so no share is refunded beyond its amount. The other shares are now recorded as `payment_share` mappings keyed by the first share's id. A refund above what is still refundable is dropped with `payment.refund_exceeds_payment`, matching the cap of `POST /payments/{id}/refunds`.
 - fix(#1458): the catalog mapping review pages through every proposal (50 per page). It fetched one page of 200 with no pager, so on a catalog with more than 200 treatments rows 201+ could not be reviewed and went to execute with the automatic proposal.

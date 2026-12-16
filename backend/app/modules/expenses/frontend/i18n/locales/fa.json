@@ -1,0 +1,24 @@
+{
+  "expenses": {
+    "title": "هزینه‌ها",
+    "add": "افزودن هزینه",
+    "date": "تاریخ",
+    "category": "دسته‌بندی",
+    "amount": "مبلغ",
+    "description": "توضیحات",
+    "filterByCategory": "فیلتر بر اساس دسته‌بندی",
+    "delete": "حذف",
+    "deleteTitle": "حذف هزینه",
+    "deleteMessage": "این هزینه حذف شود؟ این کار قابل بازگشت نیست.",
+    "categories": {
+      "rent": "اجاره",
+      "utilities": "قبوض",
+      "salaries": "حقوق",
+      "supplies": "لوازم مصرفی",
+      "equipment": "تجهیزات",
+      "insurance": "بیمه",
+      "maintenance": "تعمیر و نگهداری",
+      "other": "سایر"
+    }
+  }
+}
