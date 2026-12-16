@@ -1,0 +1,98 @@
+{
+  "razorpay": {
+    "settingsCards": {
+      "title": "Razorpay",
+      "description": "دریافت پرداخت از طریق UPI، QR، کارت و پیوند پرداخت."
+    },
+    "settings": {
+      "title": "تنظیمات Razorpay",
+      "description": "درگاه پرداخت Razorpay را برای این کلینیک پیکربندی کنید.",
+      "credentials": "اعتبارنامه‌های API",
+      "mode": "حالت",
+      "modeTest": "آزمایشی",
+      "modeLive": "واقعی",
+      "keyId": "شناسه کلید",
+      "keyIdHint": "از داشبورد Razorpay؛ نمایش آن در مرورگر بی‌خطر است.",
+      "keySecret": "کلید محرمانه",
+      "keySecretHint": "از داشبورد Razorpay. پس از ذخیره دیگر نمایش داده نمی‌شود.",
+      "keySecretConfiguredHint": "کلید محرمانه قبلاً تنظیم شده است. برای حفظ آن خالی بگذارید.",
+      "keySecretPlaceholder": "کلید محرمانه را وارد کنید",
+      "isActive": "فعال",
+      "isActiveHint": "فقط پیکربندی‌های فعال به‌عنوان روش دریافت وجه به پذیرش پیشنهاد می‌شوند.",
+      "webhook": "وب‌هوک",
+      "webhookUrl": "نشانی وب‌هوک",
+      "webhookUrlHint": "این نشانی را در تنظیمات وب‌هوک داشبورد Razorpay برای این کلینیک جای‌گذاری کنید.",
+      "webhookSecret": "کلید محرمانه وب‌هوک",
+      "webhookSecretHint": "کلیدی که Razorpay رویدادهای وب‌هوک را با آن امضا می‌کند.",
+      "webhookSecretConfiguredHint": "کلید محرمانه وب‌هوک قبلاً تنظیم شده است. برای حفظ آن خالی بگذارید.",
+      "webhookSecretPlaceholder": "کلید محرمانه وب‌هوک را وارد کنید",
+      "lastWebhookReceived": "آخرین وب‌هوک دریافتی",
+      "lastWebhookProcessed": "آخرین وب‌هوک پردازش‌شده",
+      "lastWebhookEventType": "نوع آخرین رویداد",
+      "lastWebhookError": "خطای آخرین وب‌هوک",
+      "never": "هرگز",
+      "professionalNotice": "تنظیمات حساب Razorpay و جزئیات تسویه را با پشتیبانی Razorpay یا حسابدار خود تأیید کنید. DentalPin تسویه و گزارش‌دهی قانونی را مدیریت نمی‌کند.",
+      "saved": "تنظیمات ذخیره شد",
+      "saveError": "ذخیره تنظیمات ممکن نشد",
+      "loadError": "بارگیری تنظیمات ممکن نشد",
+      "webhookCopied": "نشانی وب‌هوک کپی شد",
+      "modeDerivedHint": "از روی کلید تعیین می‌شود: کلید rzp_live_ با پول واقعی تراکنش می‌کند و کلید rzp_test_ چنین نیست.",
+      "modeUnknown": "هنوز کلیدی نیست"
+    },
+    "collect": {
+      "notConfiguredHint": "Razorpay هنوز برای این کلینیک پیکربندی نشده است. از مدیر بخواهید آن را در تنظیمات راه‌اندازی کند.",
+      "waiting": "در انتظار پرداخت…",
+      "pollTimeout": "تأیید خودکار پرداخت شما ممکن نشد. لطفاً وضعیت پرداخت را بررسی کنید یا با پشتیبانی تماس بگیرید.",
+      "checkoutDismissed": "پنجره پرداخت بسته شد. دوباره تلاش کنید یا وضعیت را در پایین بررسی کنید.",
+      "checkStatus": "بررسی وضعیت",
+      "openCheckout": "باز کردن صفحه پرداخت Razorpay",
+      "scanQr": "از بیمار بخواهید این کد QR را با هر برنامه UPI اسکن کند",
+      "linkCopied": "پیوند پرداخت کپی شد",
+      "authorizing": "پرداخت مجاز شد؛ در حال نهایی‌سازی…",
+      "success": "پرداخت دریافت شد",
+      "tryAgain": "تلاش دوباره",
+      "createError": "شروع پرداخت ممکن نشد",
+      "checkoutLoadError": "بارگیری صفحه پرداخت Razorpay ممکن نشد؛ اتصال خود را بررسی کنید و دوباره تلاش کنید",
+      "states": {
+        "failed": "پرداخت ناموفق بود",
+        "expired": "پرداخت منقضی شد",
+        "cancelled": "پرداخت لغو‌شد"
+      },
+      "railUpiQr": "کد QR یو‌پی‌آی",
+      "railCheckout": "Razorpay",
+      "railPaymentLink": "پیوند پرداخت"
+    },
+    "detail": {
+      "title": "تراکنش Razorpay",
+      "auditTrail": "جزئیات",
+      "method": "روش",
+      "status": "وضعیت",
+      "providerReference": "شناسه پرداخت Razorpay",
+      "initiated": "آغاز‌شده",
+      "confirmed": "تأییدشده",
+      "allocation": "تخصیص",
+      "refundHistory": "بازپرداخت‌ها",
+      "refundAction": "بازپرداخت از طریق Razorpay",
+      "refundPermissionDenied": "شما اجازه صدور بازپرداخت را ندارید",
+      "maxRefundable": "تا سقف {amount}",
+      "noRefunds": "هنوز بازپرداختی برای این پرداخت وجود ندارد.",
+      "refundRequested": "درخواست بازپرداخت ثبت شد",
+      "refundError": "شروع بازپرداخت ممکن نشد",
+      "states": {
+        "pending": "در انتظار",
+        "awaiting_customer_action": "در انتظار پرداخت",
+        "authorised_awaiting_capture": "در حال مجاز‌سازی",
+        "succeeded": "موفق",
+        "failed": "ناموفق",
+        "expired": "منقضی‌شده",
+        "cancelled": "لغو‌شده"
+      },
+      "refundStates": {
+        "requested": "درخواست‌شده",
+        "processing": "در حال پردازش",
+        "completed": "کامل‌شده",
+        "failed": "ناموفق"
+      }
+    }
+  }
+}
