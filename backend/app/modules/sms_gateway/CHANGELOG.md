@@ -5,6 +5,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- feat(i18n): Persian (`fa`) locale for the module's frontend layer.
+
 - fix(#1506): emptying the sender number on the settings page clears it; it used to report "saved" and keep the old number.
 - feat(i18n): Hindi (`hi`) locale for the module's frontend layer.
 ### Added
