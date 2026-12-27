@@ -98,10 +98,10 @@ jobs:
         working-directory: frontend
         run: |
           mkdir -p tests/fa-shots
-          cp ../.github/fa-screenshots/fa-shots.spec.ts tests/fa-shots/
+          cp ../.github/fa-screenshots/fa-shots.spec.ts ../.github/fa-screenshots/setup.ts tests/fa-shots/
           cp ../.github/fa-screenshots/fa-shots.config.ts .
           npx playwright test --config=fa-shots.config.ts
-          cat fa-shots/checks.tsv | tee -a "$GITHUB_STEP_SUMMARY"
+          cat fa-shots/checks.tsv fa-shots/console.tsv | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Upload screenshots
         if: always()

@@ -4,7 +4,7 @@ import { defineConfig, devices } from '@playwright/test'
 // the upstream PR. Copied into frontend/ by the fa-screenshots workflow.
 export default defineConfig({
   testDir: './tests/fa-shots',
-  timeout: 300_000,
+  timeout: 900_000,
   workers: 1,
   reporter: [['list']],
   use: {
