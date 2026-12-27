@@ -39,7 +39,7 @@ export async function prepare(request: APIRequestContext) {
   const professionalId = (await get('/api/v1/auth/professionals') as Array<{ id: string }>)[0]!.id
   await send('PUT', '/api/v1/online_booking/settings', {
     enabled: true, require_email_confirmation: false, allow_comment: true, ask_existing_patient: true,
-    manage_links_enabled: true, manage_min_notice_hours: 1,
+    manage_links_enabled: true, manage_min_notice_hours: 1, privacy_url: 'https://www.example.com/privacy',
     professional_id: professionalId, public_url: `${APP}/p/booking/${clinicId}`
   })
 
