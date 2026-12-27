@@ -1,0 +1,46 @@
+01-patient-summary	en	console.error: Hydration completed but contains mismatches.
+01-patient-summary	en	http 404: GET /api/v1/medical_reference/patients/<id>/flags
+01-patient-summary	en	console.error: Failed to load resource: the server responded with a status of 404 (Not Found)
+01-patient-summary	en	console.error: Failed to fetch patient flags: FetchError: [GET] "http://localhost:8000/api/v1/medical_reference/patients/<id>/flags": 404 Not Found at async s (http://localhost:3000/_nuxt/<file>:4:68669) at async a (http://localhost:3000/_nuxt/<file>:6:39475) at async h (http://localhost:3000/_nuxt/<file>:1:3193) 
+02-payments	en	clean
+03-recalls	en	clean
+04-periodontogram	en	console.error: Hydration completed but contains mismatches.
+04-periodontogram	en	http 404: GET /api/v1/medical_reference/patients/<id>/flags
+04-periodontogram	en	console.error: Failed to load resource: the server responded with a status of 404 (Not Found)
+04-periodontogram	en	console.error: Failed to fetch patient flags: FetchError: [GET] "http://localhost:8000/api/v1/medical_reference/patients/<id>/flags": 404 Not Found at async s (http://localhost:3000/_nuxt/<file>:4:68669) at async a (http://localhost:3000/_nuxt/<file>:6:39475) at async h (http://localhost:3000/_nuxt/<file>:1:3193) 
+04-periodontogram	en	console.warning: [Icon] failed to load icon `lucide:hand-pointer`
+05-appointments	en	clean
+06-treatment-plans	en	clean
+07-orthodontics	en	clean
+08-inventory	en	console.error: Hydration completed but contains mismatches.
+09-purchase-orders	en	clean
+10-documents	en	clean
+11-reports	en	clean
+12-notifications	en	clean
+13-tasks	en	console.error: Hydration completed but contains mismatches.
+14-online-booking	en	clean
+15-booking-manage	en	clean
+16-online-booking-mobile	en	clean
+01-patient-summary	fa	console.error: Hydration completed but contains mismatches.
+01-patient-summary	fa	http 404: GET /api/v1/medical_reference/patients/<id>/flags
+01-patient-summary	fa	console.error: Failed to load resource: the server responded with a status of 404 (Not Found)
+01-patient-summary	fa	console.error: Failed to fetch patient flags: FetchError: [GET] "http://localhost:8000/api/v1/medical_reference/patients/<id>/flags": 404 Not Found at async s (http://localhost:3000/_nuxt/<file>:4:68669) at async a (http://localhost:3000/_nuxt/<file>:6:39475) at async h (http://localhost:3000/_nuxt/<file>:1:3193) 
+02-payments	fa	clean
+03-recalls	fa	clean
+04-periodontogram	fa	console.error: Hydration completed but contains mismatches.
+04-periodontogram	fa	http 404: GET /api/v1/medical_reference/patients/<id>/flags
+04-periodontogram	fa	console.error: Failed to load resource: the server responded with a status of 404 (Not Found)
+04-periodontogram	fa	console.error: Failed to fetch patient flags: FetchError: [GET] "http://localhost:8000/api/v1/medical_reference/patients/<id>/flags": 404 Not Found at async s (http://localhost:3000/_nuxt/<file>:4:68669) at async a (http://localhost:3000/_nuxt/<file>:6:39475) at async h (http://localhost:3000/_nuxt/<file>:1:3193) 
+04-periodontogram	fa	console.warning: [Icon] failed to load icon `lucide:hand-pointer`
+05-appointments	fa	clean
+06-treatment-plans	fa	clean
+07-orthodontics	fa	clean
+08-inventory	fa	console.error: Hydration completed but contains mismatches.
+09-purchase-orders	fa	clean
+10-documents	fa	clean
+11-reports	fa	clean
+12-notifications	fa	clean
+13-tasks	fa	console.error: Hydration completed but contains mismatches.
+14-online-booking	fa	clean
+15-booking-manage	fa	clean
+16-online-booking-mobile	fa	clean

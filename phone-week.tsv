@@ -1,0 +1,6 @@
+after	fa	ی 27 (fits) ; د 28 (fits) ; س 29 (fits) ; چ 30 (fits) ; پ 31 (fits) ; ج 1 (fits) ; ش 2 (fits)
+after	ar	ح، 27 (fits) ; ن، 28 (fits) ; ث، 29 (fits) ; ر، 30 (fits) ; خ، 31 (fits) ; ج، 1 (fits) ; س، 2 (fits)
+after	en	27 Sun (fits) ; 28 Mon (fits) ; 29 Tue (fits) ; 30 Wed (fits) ; 31 Thu (fits) ; 1 Fri (fits) ; 2 Sat (fits)
+before	fa	یکشنبه 27 (fits) ; دوشنبه 28 (+2px) ; سه‌شنبه 29 (+7px) ; چهارشنبه 30 (+12px) ; پنجشنبه 31 (+3px) ; جمعه 1 (fits) ; شنبه 2 (fits)
+before	ar	الأحد، 27 (fits) ; الاثنين، 28 (fits) ; الثلاثاء، 29 (fits) ; الأربعاء، 30 (+4px) ; الخميس، 31 (+8px) ; الجمعة، 1 (+4px) ; السبت، 2 (fits)
+before	en	27 Sun (fits) ; 28 Mon (fits) ; 29 Tue (fits) ; 30 Wed (fits) ; 31 Thu (fits) ; 1 Fri (fits) ; 2 Sat (fits)
