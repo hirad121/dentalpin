@@ -13,7 +13,7 @@ permissions:
 jobs:
   shots:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       POSTGRES_PASSWORD: testpass
       SECRET_KEY: ci-secret-key-for-fa-screenshots
@@ -98,10 +98,37 @@ jobs:
         working-directory: frontend
         run: |
           mkdir -p tests/fa-shots
-          cp ../.github/fa-screenshots/fa-shots.spec.ts ../.github/fa-screenshots/setup.ts tests/fa-shots/
+          cp ../.github/fa-screenshots/{fa-shots.spec,phone-week.spec,setup}.ts tests/fa-shots/
           cp ../.github/fa-screenshots/fa-shots.config.ts .
-          npx playwright test --config=fa-shots.config.ts
+          npx playwright test --config=fa-shots.config.ts fa-shots.spec
+          PHASE=after npx playwright test --config=fa-shots.config.ts phone-week.spec
           cat fa-shots/checks.tsv fa-shots/console.tsv | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Phone week row before the fix
+        working-directory: frontend
+        env:
+          BEFORE: b453090ba44f64218effe88cd64874935d8d36f7
+          PAGE: backend/app/modules/online_booking/frontend/pages/p/booking/[clinicId].vue
+          API_BASE_URL: http://localhost:8000
+          API_BASE_URL_SERVER: http://localhost:8000
+          NODE_OPTIONS: --max-old-space-size=7168
+          NUXT_PUBLIC_API_BASE_URL: http://localhost:8000
+          NUXT_API_BASE_URL_SERVER: http://localhost:8000
+          NITRO_HOST: 0.0.0.0
+          NITRO_PORT: "3000"
+        run: |
+          git fetch -q --depth=1 origin "$BEFORE"
+          git show "$BEFORE:$PAGE" > "../$PAGE"
+          git diff --stat
+          pkill -f .output/server/index.mjs || true
+          npm run build
+          nohup node .output/server/index.mjs > /tmp/nuxt-before.log 2>&1 &
+          for i in $(seq 1 120); do
+            if curl -sf -o /dev/null http://localhost:3000/login; then echo "frontend ready"; break; fi
+            sleep 2
+          done
+          PHASE=before npx playwright test --config=fa-shots.config.ts phone-week.spec
+          cat fa-shots/phone-week.tsv | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Upload screenshots
         if: always()

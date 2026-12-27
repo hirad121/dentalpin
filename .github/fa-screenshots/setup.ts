@@ -1,8 +1,10 @@
 import { execSync } from 'node:child_process'
+import { writeFileSync } from 'node:fs'
 import { expect, type APIRequestContext } from '@playwright/test'
 
 export const API = 'http://localhost:8000'
 export const APP = 'http://localhost:3000'
+export const CONTEXT_FILE = '/tmp/fa-shots-context.json'
 
 const BACKEND = process.env.BACKEND_PYTHON || 'docker compose exec -T backend python'
 
@@ -57,5 +59,6 @@ export async function prepare(request: APIRequestContext) {
   const meta = await request.post(`${API}/api/v1/online_booking/public/${clinicId}/appointment/meta`, { data: { token } })
   expect(meta.ok(), `manage link: ${meta.status()}`).toBeTruthy()
 
+  writeFileSync(CONTEXT_FILE, JSON.stringify({ clinicId }))
   return { patientId, clinicId, token }
 }
